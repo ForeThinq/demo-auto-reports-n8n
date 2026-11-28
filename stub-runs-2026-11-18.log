@@ -1,0 +1,222 @@
+  sample rows: 16 sales, 13 inventory
+
+##### MAIN — import shipped files as-is
+  workflow-auto-reports.json: rc=0 id=SozHxQkO6Wzbf2y4 cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  workflow-error-handler.json: rc=0 id=TLAjTTdHlMGRJ53F cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+
+##### R1 report happy path (sample data, 2026-11-18)
+  import rc=0 id=oFT7az0wt3OgjKMa cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — Report Config, Read Sales Data, Read Inventory, Read Log, Validate & Compute, Dedupe & Route Report, Switch — By Route, Build AI Summary Prompt, HTTP Request — Draft Summary — Gemini, Validate AI Summary, IF — AI Summary OK?, Build Report Email, Send Report Email, Log Row — Report Sent, Append Log Rows
+  EMAIL: 1 row(s)
+   - {'subject': 'Daily report — GreenBasket Groceries — 2026-11-18: ₹8,252 from 8 orders; 7 items low on stock'}
+  email body first 6 lines:
+   | Daily report — GreenBasket Groceries — 2026-11-18
+   | 
+   | Steady day: 8252 from 8 orders; 7 items low on stock
+   | 
+   | GreenBasket took 8252 across 8 orders on 2026-11-18, averaging 1031.5 an order. Basmati Rice 5kg led sales at 2094. 7 items are low on stock, 2 of them out of stock, and the reorder list totals 27332.
+   | 
+  LOG-ROWS: 7 row(s)
+   - {'Status': 'Report sent', 'Reason': '', 'Detail': 'Daily report — GreenBasket Groceries — 2026-11-18: ₹8,252 from 8 orders; 7 items low on stock | revenue 8252, orders 8, low stock 7'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: missing sku', 'Detail': 'sales order ORD-9010 / sku (missing) / Mystery Item'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: units must be a whole number >= 0', 'Detail': 'sales order ORD-9011 / sku SKU-102 / Whole Wheat Atta 10kg'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number', 'Detail': 'sales order ORD-9012 / sku SKU-103 / Toor Dal 1kg'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number', 'Detail': 'sales order ORD-9013 / sku SKU-105 / Sugar 1kg'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: missing sku', 'Detail': 'inventory sku (missing) / Unlabelled Item'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: stock must not be negative', 'Detail': 'inventory sku SKU-112 / Broken Stock Item'}
+
+##### R2 duplicate (today's report already in the log)
+  import rc=0 id=aQgGwSJL5Y2ZpJ8c cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — Report Config, Read Sales Data, Read Inventory, Read Log, Validate & Compute, Dedupe & Route Report, Switch — By Route, Log Skipped / Needs Review, Append Log Rows
+  EMAIL: (node did not run)
+  FALLBACK-EMAIL: (node did not run)
+  LOG-ROWS: 1 row(s)
+   - {'Status': 'Already sent', 'Reason': 'Report for 2026-11-18 (daily) was already sent'}
+
+##### R3 empty data (no sales, no inventory)
+  import rc=0 id=slUTDWzbO34yMdl6 cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — Report Config, Read Sales Data, Read Inventory, Read Log, Validate & Compute, Dedupe & Route Report, Switch — By Route, Log Skipped / Needs Review, Append Log Rows
+  EMAIL: (node did not run)
+  LOG-ROWS: 1 row(s)
+   - {'Status': 'No data', 'Reason': 'No valid sales rows and no inventory rows for 2026-11-18'}
+
+##### R4 no sales but inventory present (zero-sales day)
+  import rc=0 id=WFqvm9ue3G3J4tQ6 cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — Report Config, Read Sales Data, Read Inventory, Read Log, Validate & Compute, Dedupe & Route Report, Switch — By Route, Build AI Summary Prompt, HTTP Request — Draft Summary — Gemini, Validate AI Summary, IF — AI Summary OK?, Build Report Email, Send Report Email, Log Row — Report Sent, Append Log Rows
+  EMAIL: 1 row(s)
+   - {'subject': 'Daily report — GreenBasket Groceries — 2026-11-18: ₹0 from 0 orders; 7 items low on stock'}
+  LOG-ROWS: 3 row(s)
+   - {'Status': 'Report sent', 'Reason': ''}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: stock must not be negative'}
+
+##### R5 invalid-only sales (4 bad rows), inventory valid
+  import rc=0 id=dftdxfAV8NfEU41A cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — Report Config, Read Sales Data, Read Inventory, Read Log, Validate & Compute, Dedupe & Route Report, Switch — By Route, Build AI Summary Prompt, HTTP Request — Draft Summary — Gemini, Validate AI Summary, IF — AI Summary OK?, Build Report Email, Send Report Email, Log Row — Report Sent, Append Log Rows
+  EMAIL: 1 row(s)
+   - {'subject': 'Daily report — GreenBasket Groceries — 2026-11-18: ₹0 from 0 orders; 7 items low on stock'}
+  LOG-ROWS: 7 row(s)
+   - {'Status': 'Report sent', 'Reason': ''}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: units must be a whole number >= 0'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: stock must not be negative'}
+
+##### R6 AI failure (stubbed Gemini error)
+  import rc=0 id=l9SMAkrR6OLxhV3k cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — Report Config, Read Sales Data, Read Inventory, Read Log, Validate & Compute, Dedupe & Route Report, Switch — By Route, Build AI Summary Prompt, HTTP Request — Draft Summary — Gemini, Validate AI Summary, IF — AI Summary OK?, Build Fallback Email, Send Fallback Email, Log Row — Report Sent, Append Log Rows
+  EMAIL: (node did not run)
+  FALLBACK-EMAIL: 1 row(s)
+   - {'subject': 'Daily report — GreenBasket Groceries — 2026-11-18 (AI summary unavailable): ₹8,252 from 8 orders; 7 items low on stock'}
+  LOG-ROWS: 7 row(s)
+   - {'Status': 'Sent — AI summary unavailable', 'Reason': 'Needs review - AI call failed: API key not valid. Please pass a valid API key.'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: units must be a whole number >= 0'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: stock must not be negative'}
+
+##### R7a AI bad output — not JSON
+  import rc=0 id=9stgg7uRWBqL9ub8 cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — Report Config, Read Sales Data, Read Inventory, Read Log, Validate & Compute, Dedupe & Route Report, Switch — By Route, Build AI Summary Prompt, HTTP Request — Draft Summary — Gemini, Validate AI Summary, IF — AI Summary OK?, Build Fallback Email, Send Fallback Email, Log Row — Report Sent, Append Log Rows
+  FALLBACK-EMAIL: 1 row(s)
+   - {'subject': 'Daily report — GreenBasket Groceries — 2026-11-18 (AI summary unavailable): ₹8,252 from 8 orders; 7 items low on stock'}
+  LOG-ROWS: 7 row(s)
+   - {'Status': 'Sent — AI summary unavailable', 'Reason': 'Needs review - AI summary was not valid JSON'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: units must be a whole number >= 0'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: stock must not be negative'}
+
+##### R7b AI bad output — invented figure 9999
+  import rc=0 id=j3zYtFfQFQxzmnsT cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — Report Config, Read Sales Data, Read Inventory, Read Log, Validate & Compute, Dedupe & Route Report, Switch — By Route, Build AI Summary Prompt, HTTP Request — Draft Summary — Gemini, Validate AI Summary, IF — AI Summary OK?, Build Fallback Email, Send Fallback Email, Log Row — Report Sent, Append Log Rows
+  FALLBACK-EMAIL: 1 row(s)
+   - {'subject': 'Daily report — GreenBasket Groceries — 2026-11-18 (AI summary unavailable): ₹8,252 from 8 orders; 7 items low on stock'}
+  LOG-ROWS: 7 row(s)
+   - {'Status': 'Sent — AI summary unavailable', 'Reason': 'Needs review - AI cited a figure not in the computed figures: 9999'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: units must be a whole number >= 0'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: stock must not be negative'}
+
+##### R7c AI bad output — wrong action
+  import rc=0 id=abPGXaPMellxg4uJ cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — Report Config, Read Sales Data, Read Inventory, Read Log, Validate & Compute, Dedupe & Route Report, Switch — By Route, Build AI Summary Prompt, HTTP Request — Draft Summary — Gemini, Validate AI Summary, IF — AI Summary OK?, Build Fallback Email, Send Fallback Email, Log Row — Report Sent, Append Log Rows
+  FALLBACK-EMAIL: 1 row(s)
+   - {'subject': 'Daily report — GreenBasket Groceries — 2026-11-18 (AI summary unavailable): ₹8,252 from 8 orders; 7 items low on stock'}
+  LOG-ROWS: 7 row(s)
+   - {'Status': 'Sent — AI summary unavailable', 'Reason': 'Needs review - AI summary action is not send_report: needs_review'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: units must be a whole number >= 0'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: stock must not be negative'}
+
+##### R8 send failure — the Send Report Email Gmail stub throws (shipped retry/error config)
+  import rc=0 id=AlIkgCew7LmPdJrx cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: {'name': 'NodeOperationError', 'level': 'warning', 'shouldReport': True, 'tags': {}, 'timestamp': 1794990130477, 'context': {}, 'functionality': 'regular', 'node': {'id': '0df6a403-9680-4991-b03e-a733abae01b2', 'name': 'Stop — Email Send Failed', 'type': 'n8n-nodes-base.stopAndError', 'typeVersion': 1, 'position': [3840, 120], 'parameters': {'errorType': 'errorMessage', 'errorMessage': 'A report email failed after 3 retries — no log row was written, so check the execution and re-run; the report has NOT been sent.'}}, 'messages': [], 'message': 'A report email failed after 3 retries — no log row was written, so check the execution and re-run; the report has NOT been sent.', 'stack': 'NodeOperationError: A report email failed after 3 retries — no log row was written, so check the execution and re-run; the report has NOT been sent.\n    at ExecuteContext.execute (/home/hatch/workspace/n8n-local/node_modules/n8n-nodes-base/nodes/StopAndError/StopAndError.node.ts:91:9)\n    at WorkflowExecute.executeNode (/home/hatch/workspace/n8n-local/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1157:31)\n    at WorkflowExecute.runNode (/home/hatch/workspace/n8n-local/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1459:11)\n    at /home/hatch/workspace/n8n-local/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2402:27\n    at /home/hatch/workspace/n8n-local/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2883:11'}
+  nodes ran: Manual Trigger, Seed Test Input, Set — Report Config, Read Sales Data, Read Inventory, Read Log, Validate & Compute, Dedupe & Route Report, Switch — By Route, Build AI Summary Prompt, HTTP Request — Draft Summary — Gemini, Validate AI Summary, IF — AI Summary OK?, Build Report Email, Send Report Email, Stop — Email Send Failed
+  EMAIL: 1 row(s)
+   - {'subject': 'Daily report — GreenBasket Groceries — 2026-11-18: ₹8,252 from 8 orders; 7 items low on stock'}
+  LOG-ROWS: (node did not run)
+
+##### L1 LIVE Gemini node with the placeholder key (real HTTP node, 400 from Google)
+  import rc=0 id=ljcJfOWRToUCx5Dp cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — Report Config, Read Sales Data, Read Inventory, Read Log, Validate & Compute, Dedupe & Route Report, Switch — By Route, Build AI Summary Prompt, HTTP Request — Draft Summary — Gemini, Validate AI Summary, IF — AI Summary OK?, Build Fallback Email, Send Fallback Email, Log Row — Report Sent, Append Log Rows
+  FALLBACK-EMAIL: 1 row(s)
+   - {'subject': 'Daily report — GreenBasket Groceries — 2026-11-18 (AI summary unavailable): ₹8,252 from 8 orders; 7 items low on stock'}
+  LOG-ROWS: 7 row(s)
+   - {'Status': 'Sent — AI summary unavailable', 'Reason': 'Needs review - AI call failed: 400 - "{\\n  \\"error\\": {\\n    \\"code\\": 400,\\n    \\"message\\": \\"API key not valid. Please pass a valid API key.\\",\\n    \\"status\\": \\"INVALID_ARGUMENT\\",\\n    \\"details\\": [\\n      {\\n        \\"@type\\": \\"type.googleapis.com/google.rpc.ErrorInfo\\",\\n        \\"reason\\": \\"API_KEY_INVALID\\",\\n        \\"domain\\": \\"googleapis.com\\",\\n        \\"metadata\\": {\\n          \\"service\\": \\"generativelanguage.googleapis.com\\"\\n        }\\n      },\\n      {\\n        \\"@type\\": \\"type.googleapis.com/google.rpc.LocalizedMessage\\",\\n        \\"locale\\": \\"en-US\\",\\n        \\"message\\": \\"API key not valid. Please pass a valid API key.\\"\\n      }\\n    ]\\n  }\\n}\\n"'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: units must be a whole number >= 0'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: stock must not be negative'}
+
+##### L2 LIVE HTTP 500 — real Gemini node pointed at a local 500 server
+  import rc=0 id=A77BlEoD0chpAPku cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — Report Config, Read Sales Data, Read Inventory, Read Log, Validate & Compute, Dedupe & Route Report, Switch — By Route, Build AI Summary Prompt, HTTP Request — Draft Summary — Gemini, Validate AI Summary, IF — AI Summary OK?, Build Fallback Email, Send Fallback Email, Log Row — Report Sent, Append Log Rows
+  LOG-ROWS: 7 row(s)
+   - {'Status': 'Sent — AI summary unavailable', 'Reason': 'Needs review - AI call failed: 500 - "{\\"error\\": \\"upstream exploded\\"}"'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: units must be a whole number >= 0'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: stock must not be negative'}
+
+##### L3 LIVE fetch refused — real Gemini node, connection refused
+  import rc=0 id=nymMLnr7q6fNV0d1 cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — Report Config, Read Sales Data, Read Inventory, Read Log, Validate & Compute, Dedupe & Route Report, Switch — By Route, Build AI Summary Prompt, HTTP Request — Draft Summary — Gemini, Validate AI Summary, IF — AI Summary OK?, Build Fallback Email, Send Fallback Email, Log Row — Report Sent, Append Log Rows
+  LOG-ROWS: 7 row(s)
+   - {'Status': 'Sent — AI summary unavailable', 'Reason': 'Needs review - AI call failed: connect ECONNREFUSED 127.0.0.1:9'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: units must be a whole number >= 0'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Sales: unit_price is not a number'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: missing sku'}
+   - {'Status': 'Invalid data', 'Reason': 'Inventory: stock must not be negative'}
+
+##### E1 error handler with a seeded error (Gmail stubbed)
+  import rc=0 id=pWFuq7OS1iqoAPLA cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Format Error, Send Error Alert — Gmail
+  FORMAT-ERROR: 1 row(s)
+   - {'workflow': 'Auto Reports — Forethinq Labs', 'message': 'Test error: HTTP 500 from Gemini'}
+  alert stub ran: True
+
+Done.

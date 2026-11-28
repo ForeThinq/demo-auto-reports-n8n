@@ -1,0 +1,17 @@
+order_id,date,sku,product,units,unit_price,channel
+ORD-9001,2026-11-18,SKU-101,Basmati Rice 5kg,4,349.00,in-store
+ORD-9001,2026-11-18,SKU-104,Sunflower Oil 1L,2,165.00,in-store
+ORD-9002,2026-11-18,SKU-102,Whole Wheat Atta 10kg,3,489.00,phone
+ORD-9003,2026-11-18,SKU-103,Toor Dal 1kg,6,142.00,online
+ORD-9003,2026-11-18,SKU-105,Sugar 1kg,5,48.00,online
+ORD-9004,2026-11-18,SKU-101,Basmati Rice 5kg,2,349.00,in-store
+ORD-9005,2026-11-18,SKU-106,Tea Powder 500g,8,235.00,online
+ORD-9006,2026-11-18,SKU-107,Ghee 1L,1,620.00,phone
+ORD-9007,2026-11-18,SKU-108,Salt 1kg,10,28.00,in-store
+ORD-9008,2026-11-18,SKU-102,Whole Wheat Atta 10kg,1,489.00,online
+ORD-8990,2026-11-17,SKU-101,Basmati Rice 5kg,1,349.00,in-store
+ORD-8991,2026-11-17,SKU-105,Sugar 1kg,2,48.00,online
+ORD-9010,2026-11-18,,Mystery Item,1,100.00,in-store
+ORD-9011,2026-11-18,SKU-102,Whole Wheat Atta 10kg,-2,489.00,phone
+ORD-9012,2026-11-18,SKU-103,Toor Dal 1kg,2,abc,online
+ORD-9013,2026-11-18,SKU-105,Sugar 1kg,3,,in-store

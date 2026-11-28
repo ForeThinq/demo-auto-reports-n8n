@@ -1,0 +1,14 @@
+sku,product,stock,reorder_point,target_stock,supplier,cost_price
+SKU-101,Basmati Rice 5kg,6,10,40,Sharma Traders,310
+SKU-102,Whole Wheat Atta 10kg,14,12,40,Sharma Traders,440
+SKU-103,Toor Dal 1kg,3,8,30,Dal House,120
+SKU-104,Sunflower Oil 1L,0,6,24,Sharma Traders,148
+SKU-105,Sugar 1kg,22,10,40,Sweet Supply Co,42
+SKU-106,Tea Powder 500g,5,8,30,Nilgiri Tea Co,210
+SKU-107,Ghee 1L,9,5,20,Dairy Fresh,560
+SKU-108,Salt 1kg,45,15,60,Sweet Supply Co,24
+SKU-109,Poha 1kg,2,5,20,Sharma Traders,55
+SKU-110,Mustard Oil 1L,0,4,16,Sharma Traders,175
+SKU-111,Jaggery 500g,4,,20,Sharma Traders,60
+,Unlabelled Item,5,5,10,Sharma Traders,50
+SKU-112,Broken Stock Item,-3,5,10,Sharma Traders,50
