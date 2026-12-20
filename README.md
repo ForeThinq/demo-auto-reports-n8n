@@ -2,7 +2,7 @@
 
 > A small shop owner who ends the day not knowing whether the day was good or bad now gets one short email at 07:00: yesterday's sales, every item low on stock — including the ones with no sale — and what to order, from whom.
 
-![n8n](assets/badges/n8n.svg) ![Google Sheets](assets/badges/sheets.svg) ![Gmail](assets/badges/gmail.svg)
+![n8n](assets/badges/n8n.svg) ![Google Sheets](assets/badges/sheets.svg) ![Gmail](assets/badges/gmail.svg) ![Gemini](assets/badges/gemini.svg)
 
 **Status (2026-11-28): built and tested. Auto reports demo.**
 
@@ -30,20 +30,20 @@ A small business owner who runs the shop from a spreadsheet — the grocer whose
 ```mermaid
 flowchart TD
     A[Schedule 07:00 + Manual Trigger] --> B[Read Sales + Inventory + Log]
-    B --> C[Validate & Compute\nall figures in code]
+    B --> C[Validate & Compute<br/>all figures in code]
     C --> D[Dedupe & Route Report]
     D --> E{Switch by route}
-    E -->|report| F[Build AI Summary Prompt\nfigures in markers]
+    E -->|report| F[Build AI Summary Prompt<br/>figures in markers]
     F --> G[Gemini drafts narrative]
-    G --> H[Validate AI Summary\nfield by field]
+    G --> H[Validate AI Summary<br/>field by field]
     H -->|ok| I[Build Report Email]
-    H -->|bad draft / AI failure| J[Build Fallback Email\nnumbers only]
+    H -->|bad draft / AI failure| J[Build Fallback Email<br/>numbers only]
     I --> K[Send Report Email]
     J --> L[Send Fallback Email]
-    K --> M[Log Row — Report Sent\n+ invalid data rows]
+    K --> M[Log Row — Report Sent<br/>+ invalid data rows]
     L --> M
     M --> N[Append Log Rows]
-    E -->|duplicate / empty| O[Log Skipped\nAlready sent / No data]
+    E -->|duplicate / empty| O[Log Skipped<br/>Already sent / No data]
     O --> N
 ```
 
