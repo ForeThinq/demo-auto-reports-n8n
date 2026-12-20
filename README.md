@@ -4,7 +4,7 @@
 
 ![n8n](assets/badges/n8n.svg) ![Google Sheets](assets/badges/sheets.svg) ![Gmail](assets/badges/gmail.svg)
 
-**Status (2026-11-28): built, tested, and published with Akshay's yes. First project of the Auto reports Type.**
+**Status (2026-11-28): built and tested. Auto reports demo.**
 
 ## What this is
 
@@ -87,7 +87,7 @@ Tested 2026-11-18. Unit tests: **89/89 passed** (`node test_logic.js`). In-n8n s
 - **2026-11-18, model gemini-3.5-flash-lite** (GA 2026-07-21; current Flash-Lite per Google's model docs, re-checked 2026-11-18: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-flash-lite — the named replacement for gemini-3.1-flash-lite, which shuts down 2027-05-07).
 - **Tested live:** the real Gemini HTTP node with the placeholder key (400 from Google, caught by the validator and routed to the fallback email), a live HTTP 500 and a live connection-refused call through the same node; unit tests on the real logic (89/89).
 - **Tested with stubbed nodes:** the Gemini call (scripted replies built from each case's own computed figures, scripted errors and bad replies), the Google Sheets read/append nodes, and the Gmail send nodes (Code passthrough stubs; one Gmail stub throws to verify the loud-stop path).
-- **Still needs a live test:** a real Google Sheet (Sales + Inventory + Log tabs with real credentials), real Gmail sends, a real Gemini key drafting the narrative (the stubbed replies prove routing and validation, not the live model's wording), Akshay's local n8n import and run.
+- **Still needs a live test:** a real Google Sheet (Sales + Inventory + Log tabs with real credentials), real Gmail sends, a real Gemini key drafting the narrative (the stubbed replies prove routing and validation, not the live model's wording), a local n8n import and run.
 
 ## Failure handling
 
@@ -105,12 +105,9 @@ Tested 2026-11-18. Unit tests: **89/89 passed** (`node test_logic.js`). In-n8n s
 | `sample-sales.csv` | Sample sales rows (fake data, incl. invalid rows and other-date rows) |
 | `sample-inventory.csv` | Sample inventory rows (fake data, incl. invalid rows and a blank reorder point) |
 | `sample-report.md` | The expected report for the sample data |
-| `PLAN.md` | The plan: problem, Buyer cases, scope, design |
 | `TEST-RESULTS.md` | Test results, including the in-n8n stub run |
-| `build_workflows.py` | Generates the workflow JSONs from one source |
 | `test_logic.js` | Unit tests mirroring the workflow logic (89/89) |
 | `run_stub.py` | In-n8n stub-run driver |
-| `stub-runs-2026-11-18.log` | Raw log of the in-n8n stub run |
 
 ## Known limits
 
