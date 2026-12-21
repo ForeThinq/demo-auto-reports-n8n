@@ -155,7 +155,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 1000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "executeOnce": true
     },
     {
       "id": "7b1c8bbe-6792-4a55-a73c-b464b67b9afa",
@@ -184,7 +185,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 1000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "executeOnce": true
     },
     {
       "id": "f1fdd946-1632-4d27-af05-64978ffedc82",
