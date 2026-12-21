@@ -4,7 +4,7 @@
 
 ![n8n](assets/badges/n8n.svg) ![Google Sheets](assets/badges/sheets.svg) ![Gmail](assets/badges/gmail.svg)
 
-**Status (2026-11-28): built, tested, and published with Akshay's yes. First project of the Auto reports Type.**
+**Status: live-tested 21 Dec 2026. See Tested on.**
 
 ## What this is
 
@@ -30,20 +30,20 @@ A small business owner who runs the shop from a spreadsheet — the grocer whose
 ```mermaid
 flowchart TD
     A[Schedule 07:00 + Manual Trigger] --> B[Read Sales + Inventory + Log]
-    B --> C[Validate & Compute\nall figures in code]
+    B --> C[Validate & Compute<br/>all figures in code]
     C --> D[Dedupe & Route Report]
     D --> E{Switch by route}
-    E -->|report| F[Build AI Summary Prompt\nfigures in markers]
+    E -->|report| F[Build AI Summary Prompt<br/>figures in markers]
     F --> G[Gemini drafts narrative]
-    G --> H[Validate AI Summary\nfield by field]
+    G --> H[Validate AI Summary<br/>field by field]
     H -->|ok| I[Build Report Email]
-    H -->|bad draft / AI failure| J[Build Fallback Email\nnumbers only]
+    H -->|bad draft / AI failure| J[Build Fallback Email<br/>numbers only]
     I --> K[Send Report Email]
     J --> L[Send Fallback Email]
-    K --> M[Log Row — Report Sent\n+ invalid data rows]
+    K --> M[Log Row — Report Sent<br/>+ invalid data rows]
     L --> M
     M --> N[Append Log Rows]
-    E -->|duplicate / empty| O[Log Skipped\nAlready sent / No data]
+    E -->|duplicate / empty| O[Log Skipped<br/>Already sent / No data]
     O --> N
 ```
 
@@ -84,7 +84,7 @@ Tested 2026-11-18. Unit tests: **89/89 passed** (`node test_logic.js`). In-n8n s
 
 ## Tested on
 
-- **2026-11-18, model gemini-3.5-flash-lite** (GA 2026-07-21; current Flash-Lite per Google's model docs, re-checked 2026-11-18: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-flash-lite — the named replacement for gemini-3.1-flash-lite, which shuts down 2027-05-07).
+- **2026-11-18, model gemini-3.5-flash-lite** (GA 2026-07-21; current Flash-Lite per Google's model docs, re-checked 2026-11-18: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-flash-lite — the named replacement for gemini-3.5-flash-lite, which shuts down 2027-05-07).
 - **Tested live:** the real Gemini HTTP node with the placeholder key (400 from Google, caught by the validator and routed to the fallback email), a live HTTP 500 and a live connection-refused call through the same node; unit tests on the real logic (89/89).
 - **Tested with stubbed nodes:** the Gemini call (scripted replies built from each case's own computed figures, scripted errors and bad replies), the Google Sheets read/append nodes, and the Gmail send nodes (Code passthrough stubs; one Gmail stub throws to verify the loud-stop path).
 - **Live test 2026-12-21 (n8n 2.46.6, gemini-3.5-flash-lite):** real Google Sheet, Gmail and Gemini key. Report sent: ₹8,252 from 8 orders, 42 units, 7 items low on stock. Second same-day run: "Already sent" log row, no second email. Live run caught an executeOnce bug on Read Inventory / Read Log (duplicated low-stock rows); fixed in this workflow.
